@@ -1,0 +1,248 @@
+:root {
+  --bg: #1e130c;           /* Deep dark brown background */
+  --card: #2b1c12;         /* Rich dark chocolate card surface */
+  --text: #ffffff;         /* Crisp white primary text */
+  --muted: #d6c5b8;        /* Warm off-white / cream secondary text */
+  --primary: #ffffff;      /* Pure white primary buttons */
+  --primary-text: #1e130c; /* Dark brown text on white buttons */
+  --primary-hover: #f0e6dd;
+  --accent-dark: #3d281a;  /* Medium-dark brown for secondary buttons/inputs */
+  --border: #4a3222;       /* Subtle warm brown border */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 5%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+input,
+select {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--accent-dark);
+  color: var(--text);
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--text);
+}
+
+main {
+  max-width: 1150px;
+  margin: 2rem auto;
+  padding: 0 5%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #7c563c;
+}
+
+
+.card img {
+  width: 100%;
+  height: auto;       /* Automatically adjusts height to show the FULL picture */
+  display: block;     /* Removes any tiny gap below the image */
+  background: var(--accent-dark);
+}
+
+.card-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.badge {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s ease;
+}
+
+.btn-wa {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.btn-wa:hover {
+  background: var(--primary-hover);
+}
+
+.btn-detail {
+  background: var(--accent-dark);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-detail:hover {
+  background: #4e3422;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 7, 4, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--card);
+  max-width: 520px;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal img {
+  width: 100%;
+  max-height: 400px;  /* Keeps tall photos from overflowing off the screen */
+  object-fit: contain;
+  background: var(--accent-dark);
+}
+
+
+.modal-content {
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.modal-content .price {
+  margin-top: 0.5rem;
+}
+
+.modal-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.close-btn:hover {
+  color: var(--text);
+}
+
+.seller-box {
+  background: var(--accent-dark);
+  border: 1px solid var(--border);
+  padding: 0.85rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}

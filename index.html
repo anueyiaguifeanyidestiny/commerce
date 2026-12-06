@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalog & Seller Inquiry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Chidy Nma Ventures Enterprise</h1>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <div class="badge" id="modalCategory"></div>
+            <h2 id="modalTitle"></h2>
+          </div>
+          <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <p class="price" id="modalPrice"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div class="seller-box" id="modalSeller"></div>
+        <div class="actions">
+          <a id="modalWaBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp Seller</a>
+          <a id="modalCallBtn" class="btn btn-detail">Call Seller</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <footer style="text-align:center; padding:2rem 5%; color:#d6c5b8; border-top:1px solid #4a3222; margin-top:3rem; font-size:0.9rem;">
+  <strong>Chidy Nma Ventures Enterprise</strong> &bull; Sapele Road, Benin City &bull; Call/WhatsApp: +234 809 587 6060
+</footer>
+
+</body>
+</html>
+ 
