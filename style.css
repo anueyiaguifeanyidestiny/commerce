@@ -246,3 +246,19 @@ main {
   font-size: 0.9rem;
   color: var(--text);
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-logo {
+  flex-shrink: 0;
+}
+
+.tagline {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
